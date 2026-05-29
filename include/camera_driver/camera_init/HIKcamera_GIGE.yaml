@@ -1,0 +1,57 @@
+%YAML:1.0
+---
+
+# USB(0)/hik(1)
+camera_type: 1
+
+# 图像分辨率、帧率
+base_info:
+  weight: -1 # 默认(-1)为最大
+  height: -1
+  fps: 60
+  offset_x: 0
+  offset_y: 0
+
+# 海康相机额外信息
+hik_info:
+  transport_layer: "GIGE" # USB 或者 GIGE
+  camera_mode: 1 # 0：回调函数  1：主动取值
+  exposure_time: 6500 # 曝光时间
+  gain : 10.0 # 增益
+  serial_number: DA9844078
+  compression_mode: "Off" # "HB" 或者 "Off"
+
+# 图像协议
+#pixel_format: 17301513 # PixelType_Gvsp_BayerRG8
+pixel_format: 17301514 # PixelType_Gvsp_BayerGB8
+#pixel_format: 35127316 # PixelType_Gvsp_RGB8_Packed
+fourcc: 0
+index: 0
+
+# 相机内参矩阵
+camera_matrix: !!opencv-matrix
+  rows: 3
+  cols: 3
+  dt: d
+  data: [ 1809.870863937357, 0, 690.2243899941344,
+          0, 1812.98436546181, 562.730599006955,
+          0, 0, 1 ]
+
+# 相机畸变矩阵
+dist_coeffs_matrix: !!opencv-matrix
+  rows: 5
+  cols: 1
+  dt: d
+  data: [ -0.06356538390336125, 0.03903999928160801, -0.001395636011335281,
+          -0.001940042987071293, 0.2630557748237058 ]
+
+# 相机位姿（坐标） 固定场景使用
+RT:
+  angle:
+    yaw: 0
+    pitch: 0
+    roll: 0
+  pos:
+    x: 0
+    y: 0
+    z: 0
